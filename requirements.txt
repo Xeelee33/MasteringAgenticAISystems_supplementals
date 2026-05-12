@@ -1,0 +1,144 @@
+# ==============================================================
+# Requirements for Mastering Agentic AI Systems
+# Python 3.11 compatible
+# ==============================================================
+
+# Core AI / LLM
+openai>=1.6.0
+pydantic>=2.5.0
+tiktoken>=0.5.2
+
+# LangChain ecosystem
+langchain>=0.1.0
+langchain-core>=0.1.10
+langchain-openai>=0.0.5
+langchain-community>=0.0.20
+langchain-nvidia-ai-endpoints>=0.0.5
+langgraph>=0.0.30
+langserve>=0.0.41
+
+# Agent Frameworks
+pyautogen>=0.2.0             # imports as: from autogen import ...
+crewai>=0.11.0
+semantic-kernel>=1.0.3
+
+# Knowledge Graph
+neo4j>=5.15.0
+spacy>=3.7.2
+
+# Vector Databases
+qdrant-client>=1.7.3
+# annoy — required by weaviate-client v3; no pre-built pip wheel for Python 3.11 on Windows.
+#          Install via conda BEFORE running pip install -r requirements.txt:
+#            conda install -c conda-forge python-annoy
+weaviate-client>=3.26.0,<4.0.0  # code uses v3 API (from weaviate.auth import AuthApiKey)
+pymilvus>=2.3.4
+faiss-cpu>=1.7.4             # used via langchain_community.vectorstores FAISS
+
+# Caching and Storage
+redis>=5.0.1
+
+# Data Processing and Database
+pandas>=2.1.0
+numpy>=1.26.0
+sqlalchemy>=2.0.25
+
+# ML / Transformers / NLP
+torch>=2.1.0
+transformers>=4.36.0
+sentence-transformers>=2.3.1
+datasets>=2.16.0
+scikit-learn>=1.3.2
+scipy>=1.11.4
+mlflow>=2.9.2
+
+# Vision
+pillow>=10.2.0
+
+# Audio
+openai-whisper>=20231117
+
+# Observability / Tracing
+opentelemetry-api>=1.22.0
+opentelemetry-sdk>=1.22.0
+opentelemetry-exporter-otlp-proto-grpc>=1.22.0
+prometheus-client>=0.19.0
+prometheus-api-client>=0.5.3
+
+# Serving / APIs
+fastapi>=0.109.0
+uvicorn>=0.27.0
+httpx>=0.26.0
+aiohttp>=3.9.3
+grpcio>=1.60.0
+requests>=2.31.0
+
+# Search
+duckduckgo-search>=4.2.0
+
+# Guardrails / Safety
+nemoguardrails>=0.7.1
+
+# Infrastructure
+kubernetes>=29.0.0
+
+# Triton Inference Server client
+tritonclient[http]>=2.41.0
+
+# Utilities
+python-dotenv>=1.0.1
+
+
+# ==============================================================
+# WINDOWS PRE-REQUISITE: Microsoft C++ Build Tools
+# Several packages (grpcio, etc.) compile C/C++ extensions
+# and require the MSVC toolchain on Windows.
+#
+# Download: https://visualstudio.microsoft.com/downloads/
+#   → Scroll to "Tools for Visual Studio" → "Build Tools for Visual Studio"
+#
+# In the installer, go to the "Individual components" tab and select:
+#   1. MSVC v143 - VS 2022 C++ x64/x86 build tools (latest version)
+#   2. Windows 11 SDK (or Windows 10 SDK — pick the latest available)
+#   3. CMake tools for C++ (optional, needed by some packages)
+#
+# NOTE: Anaconda Prompt does NOT automatically pick up MSVC on PATH.
+# If pip still fails to build C extensions after installing Build Tools,
+# either run pip from a "Developer PowerShell for VS 2022" window,
+# OR use conda for packages with no pre-built wheel (e.g. annoy):
+#
+#   conda install -c conda-forge python-annoy
+#
+# Then run: pip install -r requirements.txt
+# ==============================================================
+
+
+# ==============================================================
+# PACKAGES REQUIRING SPECIAL INSTALLATION
+# The following are used in this repo but CANNOT be installed
+# with a standard `pip install` on Python 3.11.
+# ==============================================================
+
+# 1. OpenAI CLIP (import clip) — not on PyPI; install from GitHub:
+#      pip install git+https://github.com/openai/CLIP.git
+#    Requires torch to be installed first.
+
+# 2. NVIDIA NeMo Toolkit (import nemo) — requires CUDA GPU.
+#    See: https://github.com/NVIDIA/NeMo
+#      pip install nemo_toolkit[all]
+
+# 3. NeMo Curator (import nemo_curator) — requires NVIDIA GPU + RAPIDS.
+#    See: https://github.com/NVIDIA/NeMo-Curator
+#    Not installable in CPU-only or standard Python 3.11 environments.
+
+# 4. dask_cudf — part of NVIDIA RAPIDS; GPU-only.
+#    Install via conda: https://rapids.ai/start.html
+
+# 5. TensorRT (import tensorrt) — requires NVIDIA GPU + CUDA toolkit.
+#    Install via: pip install tensorrt
+#    Only works on Linux with compatible CUDA drivers.
+
+# 6. TensorRT-LLM (import tensorrt_llm) — requires NVIDIA GPU + CUDA.
+#    See: https://github.com/NVIDIA/TensorRT-LLM
+#    Not available via standard pip on Python 3.11 / Windows.
+
